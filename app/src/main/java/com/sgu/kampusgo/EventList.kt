@@ -5,7 +5,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -16,11 +18,15 @@ fun EventList(
     events: List<Event>,
     onEventClick: (String) -> Unit,
     modifier: Modifier = Modifier,
-){
+    listState: LazyListState = rememberLazyListState(),
+) {
     if (events.isEmpty()) {
         Text("No events", modifier = modifier.padding(24.dp))
     } else {
-        LazyColumn(modifier = modifier) {
+        LazyColumn(
+            state = listState,
+            modifier = modifier,
+        ) {
             items(
                 items = events,
                 key = { event -> event.id }
