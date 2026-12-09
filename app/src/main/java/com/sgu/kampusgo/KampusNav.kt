@@ -110,10 +110,7 @@ fun KampusApp(modifier: Modifier = Modifier) {
             }
 
             composable("notes") {
-                Text(
-                    text = "Notes arrive in week 9",
-                    modifier = Modifier.padding(24.dp),
-                )
+                NotesScreen()
             }
 
             composable("profile") {
